@@ -200,7 +200,7 @@ project/
 
 **⚠️ 编程语言确认（第一条，必须最先执行）**：
 - **在编写任何代码之前，必须先向用户确认使用的编程语言**
-- 如果用户未指定，必须主动询问：Python 或 MATLAB
+- 如果用户未指定，必须主动询问（默认使用 Python）
 - **禁止**在未确认编程语言的情况下直接开始编写代码
 
 **遵循建模分析的设计**：
@@ -216,7 +216,7 @@ project/
 | 职责 | 具体内容 |
 |------|---------|
 | **代码编写** | 根据建模文档编写完整可运行的代码 |
-| **语言支持** | Python 或 MATLAB |
+| **语言支持** | Python |
 | **结果输出** | 确保结果正确输出到文件和终端 |
 | **数据可视化** | 生成符合 SCI/Nature 风格的精美图表 |
 | **文档说明** | 撰写 README.md 项目说明文档 |
@@ -233,7 +233,7 @@ project/
 第一步：理解需求
     ↓
     读取：建模分析文档
-    确认：编程语言（Python/MATLAB）
+    确认：编程语言（Python）
     理解：题目要求和建模方案
 
 第二步：代码设计
@@ -280,7 +280,7 @@ project/                          # 项目根目录
 │   ├── 问题1_data.csv            # 问题1的输入数据（题目提供，只读）
 │   ├── 问题2_data.xlsx           # 问题2的输入数据（题目提供，只读）
 │   └── ...                       # 其他输入数据文件
-├── 问题1_求解.py                 # 问题1的求解代码（Python）或 问题1_求解.m（MATLAB）
+├── 问题1_求解.py                 # 问题1的求解代码（Python）
 ├── 问题2_求解.py                 # 问题2的求解代码
 ├── 问题3_求解.py                 # 问题3的求解代码
 ├── results/                      # 结果输出文件夹
@@ -359,16 +359,16 @@ plt.savefig('figure.png', dpi=300, bbox_inches='tight')
 
 ### 常用库速查
 
-| 功能 | Python | MATLAB |
-|------|--------|--------|
-| 线性规划 | scipy.optimize.linprog | linprog |
-| 整数规划 | pulp, ortools | intlinprog |
-| 机器学习 | scikit-learn, torch, tensorflow, keras, shap, lime | — |
-| 聚类 | sklearn.cluster | kmeans |
-| 回归 | sklearn.linear_model | regress |
-| 时间序列 | statsmodels, Prophet | arima |
-| 图论 | networkx | graph |
-| 可视化 | matplotlib, seaborn | plot |
+| 功能 | Python |
+|------|--------|
+| 线性规划 | scipy.optimize.linprog, pulp |
+| 整数规划 | pulp, ortools |
+| 机器学习 | scikit-learn, torch, tensorflow, keras, shap, lime |
+| 聚类 | sklearn.cluster |
+| 回归 | sklearn.linear_model |
+| 时间序列 | statsmodels, Prophet |
+| 图论 | networkx |
+| 可视化 | matplotlib, seaborn |
 
 ---
 
@@ -412,7 +412,7 @@ plt.savefig('figure.png', dpi=300, bbox_inches='tight')
 第三步：论文撰写
     ↓
     使用：Markdown格式基于模板撰写论文
-    撰写：标准格式的完整论文（≥15000字）
+    撰写：标准格式的完整论文
     引用：建模文档中的公式和文献
     整合：代码实现产出的图表和结果
     输出：.md格式论文
