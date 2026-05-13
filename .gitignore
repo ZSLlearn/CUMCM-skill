@@ -1,0 +1,14 @@
+# 输出测试文件
+输出测试.md
+
+# Python
+__pycache__/
+*.py[cod]
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
