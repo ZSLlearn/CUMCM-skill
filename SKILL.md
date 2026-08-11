@@ -59,20 +59,20 @@ description: 本技能应在用户要求"数学建模"、"建模比赛"、"数�
 **先读取** `references/roles/建模手说明.md`。
 **先调研**：用 `references/Outstanding Thesis/CUMCM/标签索引.md` 定位同题型优秀论文，参考其模型组合与算法求解思路（参考不照搬，详见建模手说明"优秀论文调研流程"）。
 **产出**：`题目分析报告.md` + `术语表格.md`。不写代码。
-**门禁**：读取 `references/roles/指导教师说明.md` 执行"时机2"审查。通过后方可进入下一阶段。
+**门禁**：按 `references/roles/指导教师说明.md` 执行"时机2"门禁——先运行自动检查（`python tools/review/scripts/check_review.py --stage modeling --project <项目目录>`），再用 Agent 工具启动独立审查 agent（`subagent_type: math-reviewer`）审查产物，汇总结论通过后方可进入下一阶段。
 
 ### 第二步：代码实现（编程手）
 
 **先读取** `references/roles/编程手说明.md`。
 **产出**：求解代码 + `结果表格.csv` + 可视化图表 + `README.md`。
-**门禁**：读取 `references/roles/指导教师说明.md` 执行"时机3"审查。通过后方可进入下一阶段。
+**门禁**：按 `references/roles/指导教师说明.md` 执行"时机3"门禁——先运行自动检查（`python tools/review/scripts/check_review.py --stage programming --project <项目目录> [--rerun]`），再用 Agent 工具启动独立审查 agent（`subagent_type: math-reviewer`）审查产物，汇总结论通过后方可进入下一阶段。
 
 ### 第三步：论文撰写（论文手）
 
 **先读取** `references/roles/论文手说明.md` + `references/国赛论文模板.md`。
 **产出**：`论文.md`（Markdown 格式）。
 **注意**：写完后用总时间 20% 打磨摘要，对照反AI味检查清单自查。
-**终审**：读取 `references/roles/指导教师说明.md` 执行"时机4"终审。通过后论文完成。
+**终审**：按 `references/roles/指导教师说明.md` 执行"时机4"终审——先运行自动检查（`python tools/review/scripts/check_review.py --stage paper --project <项目目录>`），再用 Agent 工具启动独立审查 agent（`subagent_type: math-reviewer`）审查论文，汇总结论通过后论文完成。
 
 ## 资源索引
 
@@ -89,6 +89,7 @@ description: 本技能应在用户要求"数学建模"、"建模比赛"、"数�
 | **Excel处理** | `tools/xlsx/SKILL.md`                           | 处理数据表格、结果输出                       |
 | **论文搜索**  | `tools/paper_search/SKILL.md`                   | OpenAlex API 学术论文搜索                    |
 | **Word处理**  | `tools/docx/SKILL.md`                           | 辅助文档处理（论文用Markdown，不依赖此工具） |
+| **门禁审查**  | `tools/review/SKILL.md` + `.claude/agents/math-reviewer.md` | 阶段切换自动检查（可验证项）+ 独立 agent 审查 |
 
 ## 关键原则
 
