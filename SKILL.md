@@ -51,11 +51,13 @@ description: 本技能应在用户要求"数学建模"、"建模比赛"、"数�
 
 ### 第零步：赛前准备
 
-读取 `references/roles/指导教师说明.md`，执行"时机1"——思路启发与避坑提醒。
+1. 读取 `references/roles/指导教师说明.md`，执行"时机1"——思路启发与避坑提醒。
+2. **优秀论文调研（必做）**：浏览 `references/Outstanding Thesis/CUMCM/标签索引.md`，按题型检索出 1-2 篇同题型优秀论文，快速读一遍，提炼结构、方法、表述上的可借鉴点。**只学思路，不照抄**。详见 `references/roles/建模手说明.md` 与 `references/roles/论文手说明.md` 中的调研流程。
 
 ### 第一步：建模分析（建模手）
 
 **先读取** `references/roles/建模手说明.md`。
+**先调研**：用 `references/Outstanding Thesis/CUMCM/标签索引.md` 定位同题型优秀论文，参考其模型组合与算法求解思路（参考不照搬，详见建模手说明"优秀论文调研流程"）。
 **产出**：`题目分析报告.md` + `术语表格.md`。不写代码。
 **门禁**：读取 `references/roles/指导教师说明.md` 执行"时机2"审查。通过后方可进入下一阶段。
 
@@ -82,7 +84,7 @@ description: 本技能应在用户要求"数学建模"、"建模比赛"、"数�
 | **角色指南**  | `references/roles/指导教师说明.md / 建模手说明.md / 编程手说明.md / 论文手说明.md` | 四个角色的详细工作流程和规范                 |
 | **论文模板**  | `references/国赛论文模板.md`                    | 国赛论文结构模板，含格式硬约束               |
 | **避坑指南**  | `references/常见错误与避坑指南.md`              | 20个常见错误 + 时间管理 + 检查清单           |
-| **优秀论文**  | `references/Outstanding Thesis/README.md`       | 国赛优秀论文索引                             |
+| **优秀论文**  | `references/Outstanding Thesis/README.md`、`CUMCM/标签索引.md` | 国赛优秀论文索引 + 按题型/算法/年份的检索标签索引 |
 | **PDF处理**   | `tools/pdf/SKILL.md`                            | 读取题目PDF、提取文本表格                    |
 | **Excel处理** | `tools/xlsx/SKILL.md`                           | 处理数据表格、结果输出                       |
 | **论文搜索**  | `tools/paper_search/SKILL.md`                   | OpenAlex API 学术论文搜索                    |
