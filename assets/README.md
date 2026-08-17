@@ -44,7 +44,7 @@
 - 免疫算法 (Immune Algorithm)
 - 鲸鱼优化算法 (Whale Optimization Algorithm)
 - 麻雀搜索算法 (Sparrow Search Algorithm)
-- 多目标优化 (Multi-objective Optimization)
+- 多目标优化 (含NSGA-II详解、MOEA/D、多目标转单目标方法)
 - 鲁棒优化 (Robust Optimization)
 
 **适用题型**: 资源分配、路径规划、调度问题、组合优化等
@@ -229,9 +229,11 @@
 |------|---------|------|
 | 资源分配 | 线性规划、整数规划 | 01-优化 |
 | 路径规划 | 最短路径、TSP | 01-优化、04-图论 |
-| 方案选优 | AHP、TOPSIS、熵权法、DEA | 03-评价 |
-| 时间预测 | 灰色预测、ARIMA、Prophet、LSTM | 02-预测 |
+| 方案选优 | AHP、TOPSIS、熵权法、DEA、VIKOR | 03-评价 |
+| 时间预测 | 灰色预测、ARIMA、SARIMA、组合预测、Prophet、LSTM | 02-预测 |
 | 数据聚类 | K-Means、层次聚类、DBSCAN | 05-统计 |
+| 关联分析 | 关联规则（Apriori、FP-Growth） | 05-统计 |
+| 定价决策 | 价格弹性、NSGA-II、非线性规划 | 02-预测、01-优化 |
 | 系统仿真 | 蒙特卡洛、元胞自动机 | 06-综合 |
 | 风险评估 | 蒙特卡洛、AHP | 01-优化、03-评价、06-综合 |
 | 效率评价 | 数据包络分析 | 03-评价 |
