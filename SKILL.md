@@ -45,14 +45,17 @@ description: 本技能应在用户要求"数学建模"、"建模比赛"、"数�
 - **语言风格**：简洁精准，段落式自然陈述，拒绝死板罗列
 - **附录**：源代码、数据文件、详细计算过程必须包含
 - **参考文献**：GB/T 7714格式，引用不少于5篇高质量文献
+- **AI 使用合规**：2026 起官方试行 AI 工具使用规定——使用 AI 须公开透明、**核心建模与分析由参赛队主导**并逐项人工审查核验；论文参考文献前须有「AI 工具使用声明」，隐瞒/虚假声明取消评奖资格（详见 `references/AI使用报告/README.md`）
 - **关键底线**：格式硬约束违规直接降档
 
 ## 执行顺序
 
+> **产物位置约定**：本技能所有文档/代码产物默认放在解题工作目录（`PROJECT_ROOT`，即你解题所在文件夹）下——`题目分析报告.md`、`术语表格.md`、`优秀论文调研笔记.md`、求解代码（`问题N_求解.py`）、`results/`、`figures/`、`README.md`、`论文.md`、`ai_usage_log.md`、`AI使用报告.md`。`data/` 只读存放题目数据。门禁命令里的 `<项目目录>` 即 `PROJECT_ROOT`。
+
 ### 第零步：赛前准备
 
 1. 读取 `references/roles/指导教师说明.md`，执行"时机1"——思路启发与避坑提醒。
-2. **优秀论文调研（必做）**：浏览 `references/Outstanding Thesis/CUMCM/标签索引.md`，按题型检索出 1-2 篇同题型优秀论文，快速读一遍，提炼结构、方法、表述上的可借鉴点。**只学思路，不照抄**。详见 `references/roles/建模手说明.md` 与 `references/roles/论文手说明.md` 中的调研流程。
+2. **优秀论文调研（必做）**：浏览 `references/Outstanding Thesis/CUMCM/标签索引.md`，按题型检索出 1-2 篇同题型优秀论文，快速读一遍，提炼结构、方法、表述上的可借鉴点。**只学思路，不照抄**。详见 `references/roles/建模手说明.md` 与 `references/roles/论文手说明.md` 中的调研流程。可借鉴点整理到 `PROJECT_ROOT/优秀论文调研笔记.md`（建模手记模型向、论文手补写作向，供撰写与终审参考）。
 
 ### 第一步：建模分析（建模手）
 
@@ -64,15 +67,21 @@ description: 本技能应在用户要求"数学建模"、"建模比赛"、"数�
 ### 第二步：代码实现（编程手）
 
 **先读取** `references/roles/编程手说明.md`。
-**产出**：求解代码 + `结果表格.csv` + 可视化图表 + `README.md`。
+**产出**：`问题N_求解.py` 求解代码 + `results/` 结果 + `figures/` 可视化图表 + `README.md`（位置见上方"产物位置约定"）。
 **门禁**：按 `references/roles/指导教师说明.md` 执行"时机3"门禁——先运行自动检查（`python tools/review/scripts/check_review.py --stage programming --project <项目目录> [--rerun]`），再用 Agent 工具启动独立审查 agent（`subagent_type: math-reviewer`）审查产物，汇总结论通过后方可进入下一阶段。
 
 ### 第三步：论文撰写（论文手）
 
 **先读取** `references/roles/论文手说明.md` + `references/国赛论文模板.md`。
 **产出**：`论文.md`（Markdown 格式）。
-**注意**：写完后用总时间 20% 打磨摘要，对照反AI味检查清单自查。
+**注意**：摘要为最后写，用总时间约 20% 打磨；写/改/评摘要按 `references/摘要写作/摘要写作方法论.md` 的"起草 → 二次验证 → 定稿"两阶段闭环执行（≥300 且 ≤1000 字、关键词 4~6 个与正文一致、摘要不放公式），并对照反AI味检查清单自查。
 **终审**：按 `references/roles/指导教师说明.md` 执行"时机4"终审——先运行自动检查（`python tools/review/scripts/check_review.py --stage paper --project <项目目录>`），再用 Agent 工具启动独立审查 agent（`subagent_type: math-reviewer`）审查论文，汇总结论通过后论文完成。
+
+### 第四步：AI 工具使用声明与 AI 使用报告（提交前 · 条件触发）
+
+当届官方要求 AI 声明/报告、且本队解题过程使用了 AI 工具时，正式提交前按 `references/roles/指导教师说明.md` 的"时机5"执行，并读取 `references/AI使用报告/README.md`。
+产出（保持 Markdown）：`PROJECT_ROOT/ai_usage_log.md`（留痕，各阶段门禁冻结时已同步追加）、`论文.md` 参考文献前的「AI 工具使用声明」、`PROJECT_ROOT/AI使用报告.md`。
+官方要求的 Word/PDF 排版与 `ai_report_audit.py` 一致性核验，由用户在提交前按官方要求**本地手动完成**（见 AI使用报告/README.md「提交前手动收尾」）——本 skill 不引入 docx 排版步骤。
 
 ## 资源索引
 
@@ -90,6 +99,9 @@ description: 本技能应在用户要求"数学建模"、"建模比赛"、"数�
 | **论文搜索**  | `tools/paper_search/SKILL.md`                   | OpenAlex API 学术论文搜索                    |
 | **Word处理**  | `tools/docx/SKILL.md`                           | 辅助文档处理（论文用Markdown，不依赖此工具） |
 | **门禁审查**  | `tools/review/SKILL.md` + `.claude/agents/math-reviewer.md` | 阶段切换自动检查（可验证项）+ 独立 agent 审查 |
+| **摘要写作方法学** | `references/摘要写作/摘要写作方法论.md` | 写/改/评摘要必读：两阶段闭环 + 句式/误区/清单 + 93 篇语料 |
+| **AI使用报告** | `references/AI使用报告/README.md` | 使用了 AI 且当届要求时，提交前：声明 + 留痕 + AI使用报告（Markdown） |
+| **绘图工具箱** | `scripts/plot_style.py`、`scripts/figure_audit.py`、`assets/期刊配色方案.md`、`assets/figure-templates/README.md` | 期刊风格绘图（7 套配色）+ 图表自检 + 11 个论文级科研绘图模板 |
 
 ## 关键原则
 
@@ -97,8 +109,10 @@ description: 本技能应在用户要求"数学建模"、"建模比赛"、"数�
 2. **严格按序执行**：建模 → 编程 → 论文，每次阶段切换必须通过指导教师门禁审查
 3. **术语统一**：建模阶段创建的术语表，后续阶段必须沿用
 4. **必写核心不可省**：论文必须含模型检验和灵敏度分析，缺一不可
-5. **摘要决定生死**：写完正文后回头打磨摘要，至少300字、不超过1000字、不超一页，含具体数据
+5. **摘要决定生死**：写完正文后回头打磨摘要，≥300 字 ≤1000 字、不超一页、含具体数据；写/改/评摘要按 `references/摘要写作/摘要写作方法论.md` 两阶段闭环执行
 6. **避免AI味**：论文完成后用 `references/roles/论文手说明.md` 中的反AI味检查清单逐项自查
+7. **AI 合规留痕**：使用了 AI 工具时，各阶段门禁冻结即向 `PROJECT_ROOT/ai_usage_log.md` 留痕；提交前按官方落定论文声明与 `AI使用报告.md`，不得隐瞒或虚假声明
+8. **图表统一期刊风**：绘图用 `scripts/plot_style.py`（7 套期刊配色）统一风格、`figure_audit.py` 自检；高级科研图可套用 `assets/figure-templates/` 模板
 
 ## 典型使用场景
 
