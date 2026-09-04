@@ -12,3 +12,6 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+# 第三方 skill 参考（开发参考用，不入库、不安装）
+_参考skill/
