@@ -46,10 +46,12 @@
 - 📚 **算法资源库**：涵盖优化、预测、评价、图论、统计、综合、机器学习7大类60+算法
 - 💻 **代码模板**：Python 代码模板，符合 SCI/Nature 可视化标准
 - 📄 **论文规范**：国赛专用模板，包含模型检验、灵敏度分析等必写章节，符合竞赛格式要求（≤20页，摘要 ≤1000字）
-- 🛠️ **文档处理集成**：集成 pdf、xlsx、paper_search 三个专业子skill，支持：
+- 🛠️ **附带子skill**：`tools/` 附带 docx、pdf、xlsx、paper_search、review 五个子skill 目录（含各自 SKILL.md 与脚本），支持：
   - 📑 **pdf skill**：读取PDF题目、提取文本和表格数据
   - 📊 **xlsx skill**：处理Excel表格数据、结果输出，使用公式而非硬编码
   - 🔎 **paper_search skill**：通过OpenAlex API搜索学术论文，提供参考文献支持
+  - 📋 **review skill**：阶段门禁自动检查（`check_review.py`）
+  - 📝 **docx skill**：仅用于**读取** Word 输入（本 skill 不产出 docx，论文与报告均为 Markdown）
 - 📝 **Markdown 撰写**：论文输出为 Markdown 格式，支持 LaTeX 公式，可直接转换 PDF
 - 🏆 **国赛适配**：建模策略、论文格式、检验要求全面适配 CUMCM 评审标准
 - ⚠️ **避坑指南**：整理了20个竞赛常见错误、时间管理建议、提交前终极检查清单
@@ -151,11 +153,13 @@ git clone https://github.com/ZSLlearn/CUMCM-skill.git ~/.claude/skills/CUMCM-ski
 
 ```
 CUMCM-skill/
-├── SKILL.md              # 技能定义文件
-├── README.md             # 说明文档
-├── assets/               # 算法资源库
-├── references/           # 各阶段说明文档
-└── tools/                # 集成的子Skill
+├── SKILL.md              # 技能主文档
+├── README.md             # 本说明文件
+├── .claude/              # 独立审查 agent（math-reviewer）
+├── scripts/              # 绘图工具箱（plot_style / figure_audit）
+├── assets/               # 算法资源库 + 期刊配色 + 绘图模板
+├── references/           # 角色/模板/避坑/优秀论文/摘要写作/AI使用报告
+└── tools/                # 附带的子skill（docx/pdf/xlsx/paper_search/review）
 ```
 
 #### ✅ 验证安装
@@ -169,6 +173,12 @@ CUMCM-skill/
 如果安装成功，该技能将被激活。
 
 ---
+
+### ⚠️ 使用提醒（重要）
+
+1. **两个目录**：技能目录 `SKILL_ROOT`（安装后含 `SKILL.md` 的本目录）与解题目录 `PROJECT_ROOT` 不同。技能内所有 `references/`、`tools/`、`assets/`、`scripts/` 的**读取与脚本命令均以 `SKILL_ROOT` 为基准**，运行脚本时写成 `python <SKILL_ROOT>/tools/...`（详见 `SKILL.md` 顶部「资源路径约定」）。
+2. **独立审查 agent**：门禁使用的 `math-reviewer`（`subagent_type: math-reviewer`）定义在本库 [.claude/agents/math-reviewer.md](.claude/agents/math-reviewer.md)。在**其它解题目录**运行时需先把该文件复制到解题目录的 `.claude/agents/`；或直接将该文件路径作为审查 prompt 交给 Agent 工具。
+3. **pdf/xlsx/paper_search 等子skill**：本库在 `tools/` 附带各子skill 的完整副本（`SKILL.md` + 脚本）。若你的 Claude Code 环境未单独注册同名官方 skill，按其目录内 `SKILL.md` 用 Bash 调用脚本即可，无需额外安装。
 
 ### ▶️ 使用
 
@@ -213,6 +223,8 @@ Claude:
 ---
 
 ## ⚙️ 配置说明
+
+> **运行时依赖（按需）**：求解与脚本基于 Python 3。基础解题需 `numpy pandas scipy scikit-learn matplotlib openpyxl`；`tools/pdf` 需 `pdfplumber`/`pypdf`，`tools/docx` 需 `python-docx`（仅读取 Word 输入用），`tools/xlsx` 公式重算需本机 LibreOffice，`paper_search` 需联网并按下方配置邮箱。未装对应库时，对应子skill 的自动能力不可用，其余功能不受影响。
 
 ### 🔎 Paper Search 邮箱配置
 
@@ -263,17 +275,24 @@ papers = scholar.search_papers("linear programming optimization")
 
 ```
 CUMCM-skill/
-├── SKILL.md                    # 技能主文档
+├── SKILL.md                    # 技能主文档（工作流 + 资源索引）
 ├── README.md                   # 本文件
-├── assets/                     # 算法资源库
-│   ├── README.md              # 算法快速索引
+├── .claude/                    # 独立审查 agent
+│   └── agents/math-reviewer.md # 门禁独立审查员（subagent_type: math-reviewer）
+├── scripts/                    # 绘图工具箱（顶层）
+│   ├── plot_style.py           # 期刊风格统一样式（7 套配色）
+│   └── figure_audit.py         # 图表自检（子问题覆盖/空文件）
+├── assets/                     # 算法资源库 + 绘图模板
+│   ├── README.md              # 算法快速索引（7 大类，按题型匹配）
 │   ├── 01-优化算法说明.md
 │   ├── 02-预测类算法说明.md
 │   ├── 03-评价类算法说明.md
 │   ├── 04-图论与网络分析算法说明.md
 │   ├── 05-统计分析与数据处理算法说明.md
 │   ├── 06-综合类算法说明.md
-│   └── 07-机器学习算法说明.md
+│   ├── 07-机器学习算法说明.md
+│   ├── 期刊配色方案.md        # 7 套期刊配色使用规则
+│   └── figure-templates/       # 11 个论文级科研绘图模板（render_template.py）
 ├── references/                  # 各阶段说明文档
 │   ├── roles/                 # 角色说明文件夹
 │   │   ├── 指导教师说明.md    # 指导教师工作细则（全程答疑+阶段门禁审查）
@@ -281,17 +300,22 @@ CUMCM-skill/
 │   │   ├── 编程手说明.md      # 代码实现阶段工作细则
 │   │   └── 论文手说明.md      # 论文撰写阶段工作细则
 │   ├── Outstanding Thesis/    # 优秀论文资源库
-│   │   ├── CUMCM/             # 国赛优秀论文
+│   │   ├── CUMCM/             # 国赛优秀论文（20 篇）
+│   │   │   └── 标签索引.md    # 按题型/算法/年份/写作检索
 │   │   └── README.md          # 论文索引
 │   ├── 国赛论文模板.md       # 国赛（CUMCM）专用论文模板（中文，≤20页，摘要≥300字 ≤1000字）
 │   ├── 常见错误与避坑指南.md   # 竞赛常见错误与避坑指南
-│   ├── 论文模板.docx          # Word格式论文模板
-│   └── README.md              # 角色工作指南
-├── tools/                      # 集成的子Skill
-│   ├── docx/                   # Word文档处理Skill（辅助工具）
-│   ├── pdf/                   # PDF文档处理Skill
-│   ├── xlsx/                  # Excel表格处理Skill
-│   └── paper_search/          # 论文搜索Skill
+│   ├── 论文模板.docx          # Word 版模板（只读参考；论文产出用 Markdown）
+│   ├── 摘要写作/               # 摘要写作方法学（93 篇语料 + 方法论/模板/误区/清单/案例）
+│   │   └── 摘要写作方法论.md   # 入口：两阶段闭环 + 9 条原则
+│   └── AI使用报告/            # AI 工具使用声明与 AI 使用报告（Markdown 产物）
+│       └── README.md          # 模块入口（触发/流程/红线/门禁）
+└── tools/                      # 附带的子skill 目录（含各自 SKILL.md 与脚本）
+    ├── docx/                   # Word 读取（只读；本 skill 不产出 docx）
+    ├── pdf/                    # PDF 文档读取/处理
+    ├── xlsx/                   # Excel 表格读取/处理
+    ├── paper_search/           # OpenAlex 学术论文搜索
+    └── review/                 # 门禁自动检查脚本（check_review.py）
 ```
 
 ## 🧮 算法覆盖
@@ -379,6 +403,7 @@ CUMCM-skill/
 | 📊`tools/xlsx`         | Excel表格处理、公式计算   | 处理题目数据、输出结果表格     |
 | 🔎`tools/paper_search` | OpenAlex学术文献搜索      | 自动生成参考文献（需配置邮箱） |
 | 📋`tools/review`       | 阶段门禁自动检查（可验证项） | 模型选型/数据有效性/结果可追溯/格式检查 |
+| 📝`tools/docx`         | Word 文档**读取**（只读） | 读取用户提供的 .docx 输入；本 skill 不产出 docx |
 
 **⚠️ Paper Search 配置提醒**：使用 `paper_search skill` 前需配置邮箱，详见上方【⚙️ 配置说明】部分。
 

@@ -17,9 +17,9 @@ tools: Read, Grep, Glob, Bash
 
 1. 运行自动检查脚本，获取客观检查结果：
    ```
-   python tools/review/scripts/check_review.py --stage <modeling|programming|paper> --project <项目目录> --json
+   python <SKILL_ROOT>/tools/review/scripts/check_review.py --stage <modeling|programming|paper> --project <项目目录> --json
    ```
-   若主对话已把自动检查报告路径传给你，则直接读取该报告，并在报告中核验是否被如实引用。
+   （`<SKILL_ROOT>` 为技能根绝对路径，由主对话在任务中给出；若主对话已把自动检查报告路径传给你，则直接读取该报告，并在报告中核验是否被如实引用——不必自行定位技能内其它文档。）
 2. 只读取传入的被审产物文件。
 3. 按【审查维度】逐项审查，对每条发现给出：位置、证据、严重程度、处理建议。
 4. 对自动检查无法覆盖的判断项，做**证据化判断**——引用产物原文，不得凭印象。

@@ -3,10 +3,16 @@
 用法:
     python figure_audit.py <figures_dir> [--questions q1 q2 ...] [--strict]
 
-规则（用户定制）:
-    - 默认只要求 PNG 非空；SVG 存在时文本检查降级为提示，不判 FAIL
-    - 不强制 SVG/PNG 配对
-    - --strict 时：空文件、子问题覆盖缺失判 FAIL
+子问题命名（两种方言均识别，与 编程手说明.md 的命名规则一致）:
+    - ASCII：文件名含 q1/q2/q3...（如 q1_xxx.png）
+    - 中文：文件名含 问题1/问题2 或 问题一/问题二...（如 问题1_xxx.png、问题一_xxx.png）
+    - 单问项目：存在任意图（含 figure1.png 这类无标记名）即视为覆盖
+
+规则:
+    - 多问项目：每个 --questions 声明的子问题必须至少有一张带对应标记的图；
+      图里出现未声明的 qN/问题N 标记 → 提示（可能属于其它子问题，需补传或改名）。
+    - 默认只要求 PNG 非空；SVG 存在时文本检查降级为提示，不判 FAIL；不强制 SVG/PNG 配对。
+    - --strict 时：空文件、子问题覆盖缺失判 FAIL。
 """
 
 from __future__ import annotations
@@ -15,6 +21,33 @@ import argparse
 import os
 import re
 import sys
+
+_CN_DIGITS = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5,
+              "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
+
+
+def _question_index(s: str) -> int | None:
+    """把子问题标识（q1 / 问题1 / 问题一 / 一）规整成数字；无法解析返回 None。"""
+    digits = re.sub(r"[^0-9一二三四五六七八九十]", "", s or "")
+    if not digits:
+        return None
+    if digits.isdigit():
+        return int(digits)
+    if digits in _CN_DIGITS:
+        return _CN_DIGITS[digits]
+    return None
+
+
+def _file_indices(name: str) -> set[int]:
+    """返回文件名中出现的子问题数字标记（qN 与 问题N/问题N中文 均计入）。"""
+    idxs: set[int] = set()
+    for m in re.finditer(r"q(\d+)", name, flags=re.IGNORECASE):
+        idxs.add(int(m.group(1)))
+    for m in re.finditer(r"问题([0-9]+|[一二三四五六七八九十]+)", name):
+        v = _question_index(m.group(1))
+        if v is not None:
+            idxs.add(v)
+    return idxs
 
 
 def audit_dir(fig_dir: str, questions: list[str], strict: bool) -> int:
@@ -26,6 +59,7 @@ def audit_dir(fig_dir: str, questions: list[str], strict: bool) -> int:
     pngs = [f for f in files if f.lower().endswith(".png")]
     svgs = [f for f in files if f.lower().endswith(".svg")]
     pdfs = [f for f in files if f.lower().endswith(".pdf")]
+    imgs = pngs + svgs + pdfs
 
     fails: list[str] = []
     warns: list[str] = []
@@ -60,26 +94,34 @@ def audit_dir(fig_dir: str, questions: list[str], strict: bool) -> int:
         )
 
     if questions:
-        declared = set(questions)
-        found_q: set[str] = set()
-        for f in pngs + svgs + pdfs:
-            found_q.update(re.findall(r"q\d+", f, flags=re.IGNORECASE))
-        extra = sorted(found_q - declared, key=lambda t: (len(t), t))
+        declared = [(_question_index(t), t) for t in questions]
+        # 出现但未在 --questions 声明的子问题标记 → 提示
+        found_q: set[int] = set()
+        for f in imgs:
+            found_q.update(_file_indices(f))
+        declared_idx = {i for i, _ in declared if i is not None}
+        extra = sorted(found_q - declared_idx)
         if extra:
             warns.append(
-                "目录包含未在 --questions 中声明的子问题图: "
-                + ", ".join(extra)
-                + "（若属于当前审计范围，请补传对应 --questions）"
+                "目录包含未在 --questions 中声明的子问题图(q" + "/q".join(str(i) for i in extra)
+                + ")：若属于当前审计范围，请补传对应 --questions，或属无关图"
             )
+
         missing_q: list[str] = []
-        for q in questions:
-            covered = [
-                f
-                for f in pngs + svgs + pdfs
-                if q in f
-            ]
-            if not covered:
-                missing_q.append(q)
+        if len(declared) == 1:
+            # 单问项目：存在任意图即视为覆盖（figureN.png 等无标记名亦可）
+            if not imgs:
+                missing_q = [questions[0]]
+            else:
+                print("单问题项目：检测到图表，视为覆盖（figureN 命名亦可）")
+        else:
+            for idx, tok in declared:
+                if idx is None:
+                    covered = [f for f in imgs if tok in f]  # 兼容任意文本标识
+                else:
+                    covered = [f for f in imgs if idx in _file_indices(f)]
+                if not covered:
+                    missing_q.append(tok)
         if missing_q:
             msg = f"以下子问题无图表覆盖: {missing_q}"
             if strict:
@@ -104,7 +146,10 @@ def audit_dir(fig_dir: str, questions: list[str], strict: bool) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description="图表审计")
     ap.add_argument("fig_dir", help="图表目录")
-    ap.add_argument("--questions", nargs="*", default=[], help="子问题标识，如 q1 q2 q3")
+    ap.add_argument(
+        "--questions", nargs="*", default=[],
+        help="子问题标识，如 q1 q2 q3 或 问题一 问题二（多问必带标记；单问可不带）",
+    )
     ap.add_argument("--strict", action="store_true", help="严格模式：空文件/覆盖缺失判 FAIL")
     args = ap.parse_args()
     return audit_dir(args.fig_dir, args.questions, args.strict)

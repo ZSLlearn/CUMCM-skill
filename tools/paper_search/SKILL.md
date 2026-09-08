@@ -1,5 +1,5 @@
 ---
-name: "paper-search"
+name: paper_search
 description: "Search academic papers via OpenAlex API for math modeling references. Invoke when user needs literature search, paper references, or when writing papers requires citations."
 ---
 

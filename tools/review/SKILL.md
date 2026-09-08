@@ -11,19 +11,19 @@ description: 阶段门禁自动检查工具。在 CUMCM 建模流程的阶段切
 
 ```bash
 # 建模分析门禁：检查 题目分析报告.md / 术语表格.md / data/
-python tools/review/scripts/check_review.py --stage modeling --project <项目目录>
+python <SKILL_ROOT>/tools/review/scripts/check_review.py --stage modeling --project <项目目录>
 
 # 代码实现门禁：检查 results/ / figures/ / README.md
-python tools/review/scripts/check_review.py --stage programming --project <项目目录>
+python <SKILL_ROOT>/tools/review/scripts/check_review.py --stage programming --project <项目目录>
 
 # 论文终稿门禁：检查 论文.md 摘要/参考文献/标点/图表/数值可追溯
-python tools/review/scripts/check_review.py --stage paper --project <项目目录>
+python <SKILL_ROOT>/tools/review/scripts/check_review.py --stage paper --project <项目目录>
 
 # JSON 输出（供审查 agent / 程序化汇总）
-python tools/review/scripts/check_review.py --stage paper --project <项目目录> --json
+python <SKILL_ROOT>/tools/review/scripts/check_review.py --stage paper --project <项目目录> --json
 
 # 可选：重跑求解脚本验证可运行性（仅 programming 阶段；不做数值相等比对）
-python tools/review/scripts/check_review.py --stage programming --project <项目目录> --rerun
+python <SKILL_ROOT>/tools/review/scripts/check_review.py --stage programming --project <项目目录> --rerun
 ```
 
 `--project` 缺省为当前目录。
